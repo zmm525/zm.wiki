@@ -20,6 +20,8 @@
 控制组件负责确定要采取的行动过程，与环境进行交互。实验中，使C模型尽可能地简单，并与V和M分开进行训练，这样Agent的大部分复杂性就存在于世界模型(V和M)中。
 C是一个简单的单层线性模型，它将zt和ht直接映射到每个时间步长的动作：
 
+
+
 在这个线性模型中，Wc和bc是将连接的输入向量[ztht]映射到输出动作向量的权重矩阵和偏差向量。
 
 4. V+M+C
@@ -34,20 +36,27 @@ C是一个简单的单层线性模型，它将zt和ht直接映射到每个时间
 # 二.Dreamer
 Dreamer Agent:动力学模型学习、行为学习、环境交互
 * 动力学模型学习：从过去的经验数据集中学习潜在动力学模型（即前文提到的World Model，这是一个对环境建模的过程）:
-<div align=center><img src=https://github.com/zmm525/zm/blob/master/images/%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E5%9E%8B.png" width=" 500 "></div>
+
+
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E5%9E%8B.png" width="  "></div>
+
+
 
 * 行为学习：在动力学模型产生的想象中通过Actor-Critic进行行为学习
-<div align=center><img src=https://github.com/zmm525/zm/blob/master/images/Actor-Critic.png" width=" 500 "></div>
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Actor-Critic.png" width=" 500 "></div>
 
 * 环境交互：在环境中执行学习到的行动模型，收集新经验增长数据集。
 
 整个算法的流程如下：
-<div align=center><img src=https://github.com/zmm525/zm/blob/master/images/dream.png" width=" 500 "></div>
+
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/dream.png" width=" 500 "></div>
 
 # 三.Dreamer Car
 1. 方法
 
-![](https://github.com/zmm525/zm/blob/master/images/Dreamer%20Car.png)
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Dreamer%20Car.png" width="  "></div>
+
+
 
 采用以上方法，不同之处在于提出了两个观测模型，对比泛化能力。
 * Distance reconstruction（距离重建）
@@ -56,14 +65,23 @@ Dreamer Agent:动力学模型学习、行为学习、环境交互
 在每个时间步长上建立周围的占用率地图。具体来说，重建区域以Agent位置为中心，半径为5米。观测模型是一个计算伯努利分布的平均值的卷积网络,每个值都是周围地图中像素占用率的一个指标。
 2. 地图信息
 * Dreamer Car所使用的地图
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Track.png" width="  "></div>
 
-![](https://github.com/zmm525/zm/blob/master/images/Track.png)
+
 
 * MPC所使用的地图
 长度为18.43m,小车速度最高达到3m/s
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/MPC%E8%BD%A8%E9%81%9318.43m.png" width="  "></div>
 
-![](https://github.com/zmm525/zm/blob/master/images/MPC%E8%BD%A8%E9%81%9318.43m.png)
+
 
 3 .速度问题
 
-![](https://github.com/zmm525/zm/blob/master/images/%E9%80%9F%E5%BA%A6.png)
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/%E9%80%9F%E5%BA%A6.png" width="  "></div>
+
+
+# 参考文献
+
+* [1]Ha D, Schmidhuber J. World models[J]. arXiv preprint arXiv:1803.10122, 2018.
+* [2] Hafner D ,  Lillicrap T ,  Ba J , et al. Dream to Control: Learning Behaviors by Latent Imagination[J].  2019.
+* [3] Brunnbauer A ,  Berducci L ,  Brandsttter A , et al. Model-based versus Model-free Deep Reinforcement Learning for Autonomous Racing Cars[J].  2021.
