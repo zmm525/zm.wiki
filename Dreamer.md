@@ -37,4 +37,26 @@ Dreamer Agent:动力学模型学习、行为学习、环境交互
 整个算法的流程如下：
 ![](https://github.com/zmm525/zm/blob/master/images/dream.png)
 
+# 三.Dreamer Car
+1. 方法
 
+![](https://github.com/zmm525/zm/blob/master/images/Dreamer%20Car.png)
+
+采用以上方法，不同之处在于提出了两个观测模型，对比泛化能力。
+* Distance reconstruction（距离重建）
+用每个激光雷达在每个时间步测量的距离来表示。在这种情况下，观测值既是表示模型的输入，也是观测模型的输出。观测模型是一个MLP，它计算每条射线的高斯分布的平均值和标准偏差。
+* Occupancy reconstruction（占用重建）
+在每个时间步长上建立周围的占用率地图。具体来说，重建区域以Agent位置为中心，半径为5米。观测模型是一个计算伯努利分布的平均值的卷积网络,每个值都是周围地图中像素占用率的一个指标。
+2. 地图信息
+* Dreamer Car所使用的地图
+
+![](https://github.com/zmm525/zm/blob/master/images/Track.png)
+
+* MPC所使用的地图
+长度为18.43m,小车速度最高达到3m/s
+
+![](https://github.com/zmm525/zm/blob/master/images/MPC%E8%BD%A8%E9%81%9318.43m.png)
+
+3 .速度问题
+
+![](https://github.com/zmm525/zm/blob/master/images/%E9%80%9F%E5%BA%A6.png)
