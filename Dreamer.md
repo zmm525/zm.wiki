@@ -8,12 +8,13 @@
 1. 视觉组件（V）
 目的是学习每个观察到的输入帧的抽象、压缩表示。使用变分自动编码器（VAE），将输入图像帧转化为潜在向量z
 
-![<div algin="center">](https://github.com/zmm525/zm/blob/master/images/V.png)
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/V.png" width=" 600 "></div>
 
 2. 记忆组件（M）
 基于循环神经网络实现，目的是预测未来，即下一个向量z，输出层采用MDN(混合密度网络)，输出潜向量的高斯混合分布。RNN建模P(zt+1|at，zt，ht)。
 
-![<div algin=center>](https://github.com/zmm525/zm/blob/master/images/M.png)
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/M.png" width=" 500 "></div>
+
 
 3. 控制组件（C）
 控制组件负责确定要采取的行动过程，与环境进行交互。实验中，使C模型尽可能地简单，并与V和M分开进行训练，这样Agent的大部分复杂性就存在于世界模型(V和M)中。
@@ -24,7 +25,8 @@ C是一个简单的单层线性模型，它将zt和ht直接映射到每个时间
 4. V+M+C
 以下流程图说明了V、M和C如何与环境交互。在每个时间步t处理，产生zt。C的输入是这个潜在向量zt，在每个时间步长上都与M的隐藏状态ht连接起来。然后，C将输出一个动作矢量，用于运动控制，并将影响环境。然后M将以当前zt和at作为输入，更新自己的隐藏状态，以产生在t+1时刻使用的ht+1。
 
-![<div align=center>](https://github.com/zmm525/zm/blob/master/images/V%2BM%2BC.png)
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/V%2BM%2BC.png" width=" 500 "></div>
+
 
 从组件交互图中可以看到，控制模型（C）并不直接接触环境（observation），它对环境的感知，完全依赖于world model。那么，如果world model提供给控制器的并不是基于真实环境观测所得，而是自行编造出来的幻觉会怎么样？事实上，由于控制者模型对环境的感知完全依赖世界模型，它并不能区分真实和虚幻。因此，它可以在世界模型为它编造的“梦境”中学习。如果世界模型虚构的“梦境”足够好，那么控制者模型在梦境中所学能够在以后迁移到真实场景中。
 
@@ -32,13 +34,15 @@ C是一个简单的单层线性模型，它将zt和ht直接映射到每个时间
 # 二.Dreamer
 Dreamer Agent:动力学模型学习、行为学习、环境交互
 * 动力学模型学习：从过去的经验数据集中学习潜在动力学模型（即前文提到的World Model，这是一个对环境建模的过程）:
-![](https://github.com/zmm525/zm/blob/master/images/%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E5%9E%8B.png)
+<div align=center><img src=https://github.com/zmm525/zm/blob/master/images/%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E5%9E%8B.png" width=" 500 "></div>
+
 * 行为学习：在动力学模型产生的想象中通过Actor-Critic进行行为学习
-![](https://github.com/zmm525/zm/blob/master/images/Actor-Critic.png)
+<div align=center><img src=https://github.com/zmm525/zm/blob/master/images/Actor-Critic.png" width=" 500 "></div>
+
 * 环境交互：在环境中执行学习到的行动模型，收集新经验增长数据集。
 
 整个算法的流程如下：
-![](https://github.com/zmm525/zm/blob/master/images/dream.png)
+<div align=center><img src=https://github.com/zmm525/zm/blob/master/images/dream.png" width=" 500 "></div>
 
 # 三.Dreamer Car
 1. 方法
