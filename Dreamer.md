@@ -1,5 +1,5 @@
 # 一.World Model
-基于模型的RL方法所面临的一个困难是：
+基于模型的RL方法所面临的困难是：
 * 一方面，为了更有效地学习环境，需要更强大、表达力更高的模型。
 * 另一方面，强化学习难以学习大型模型数以百万计的权重（奖励分配的搜索空间太大）。
 
@@ -24,7 +24,7 @@ C是一个简单的单层线性模型，它将zt和ht直接映射到每个时间
 
 4. V+M+C
 
-以下流程图说明了V、M和C如何与环境交互。在每个时间步t处理，产生zt。C的输入是这个潜在向量zt，在每个时间步长上都与M的隐藏状态ht连接起来。然后，C将输出一个动作矢量，用于运动控制，并与环境产生交互。然后M将以当前zt和at作为输入，更新自己的隐藏状态，以产生在t+1时刻使用的ht+1。
+以下流程图说明了V、M和C如何与环境交互。在每个时间步t进行处理，V模型产生潜在向量zt。C的输入是潜在向量zt和隐藏状态ht。通过计算输出t时刻产生的动作，用于运动控制，并与环境产生交互。然后记忆组件M将当前zt和at作为输入，更新自己的隐藏状态，以产生在t+1时刻使用的ht+1。
 
 <div align=center><img src="https://github.com/zmm525/zm/blob/master/images/V%2BM%2BC.png" width=" 500 "></div>
 
@@ -42,43 +42,41 @@ Dreamer Agent由动力学模型学习、行为学习、环境交互所构成。
 
 * 行为学习：在动力学模型产生的想象中通过Actor-Critic进行行为学习。
 
-<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Actor-Critic.png" width=" 500 "></div>
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Actor-Critic.png" width="  "></div>
 
 * 环境交互：在环境中执行学习到的行动模型，收集新经验增长数据集。
 
 整个算法的流程如下：
 
-<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/dream.png" width=" 500 "></div>
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/dream.png" width="  "></div>
 
 # 三.Dreamer Car
 
-1. 方法
+1. RL设置
 
 <div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Dreamer%20Car.png" width="  "></div>
 
-
-
-采用以上方法，不同之处在于提出了两个观测模型，对比泛化能力。
+采用以上所描述的Dreamer方法，不同之处在于提出了两个观测模型，对比泛化能力。
 * Distance reconstruction（距离重建）
 用每个激光雷达在每个时间步测量的距离来表示。在这种情况下，观测值既是表示模型的输入，也是观测模型的输出。观测模型是一个MLP，它计算每条射线的高斯分布的平均值和标准偏差。
 * Occupancy reconstruction（占用重建）
 在每个时间步长上建立周围的占用率地图。具体来说，重建区域以Agent位置为中心，半径为5米。观测模型是一个计算伯努利分布的平均值的卷积网络,每个值都是周围地图中像素占用率的一个指标。
 2. 地图信息
-* Dreamer Car所使用的地图
+* Dreamer Car所使用的地图信息
+
 <div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Track.png" width="  "></div>
 
+* MPC所使用的地图信息
 
-
-* MPC所使用的地图
-长度为18.43m,小车速度最高达到3m/s
 <div align=center><img src="https://github.com/zmm525/zm/blob/master/images/MPC%E8%BD%A8%E9%81%9318.43m.png" width="  "></div>
 
-
+长度为18.43m,小车速度最高达到3m/s。
 
 3 .速度问题
 
 <div align=center><img src="https://github.com/zmm525/zm/blob/master/images/%E9%80%9F%E5%BA%A6.png" width="  "></div>
 
+从结果图来看，在保证不发生碰撞的同时，速度基本能够达到3m/s以上。
 
 # 参考文献
 
