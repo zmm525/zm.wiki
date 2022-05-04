@@ -8,7 +8,7 @@
 1. 视觉组件（V）
 目的是学习每个观察到的输入帧的抽象、压缩表示。使用变分自动编码器（VAE），将输入图像帧转化为潜在向量z
 
-![<div algin=center>](https://github.com/zmm525/zm/blob/master/images/V.png)
+![<div algin="center">](https://github.com/zmm525/zm/blob/master/images/V.png)
 
 2. 记忆组件（M）
 基于循环神经网络实现，目的是预测未来，即下一个向量z，输出层采用MDN(混合密度网络)，输出潜向量的高斯混合分布。RNN建模P(zt+1|at，zt，ht)。
