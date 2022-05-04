@@ -7,11 +7,11 @@
 整个模型由三个组件构成：视觉组件、记忆组件、控制组件。
 1. 视觉组件（V）
 目的是学习每个观察到的输入帧的抽象、压缩表示。使用变分自动编码器（VAE），将输入图像帧转化为潜在向量z
-![](https://github.com/zmm525/zm/blob/master/images/V.png)
+![<div algin=center>](https://github.com/zmm525/zm/blob/master/images/V.png)
 2. 记忆组件（M）
 基于循环神经网络实现，目的是预测未来，即下一个向量z，输出层采用MDN(混合密度网络)，输出潜向量的高斯混合分布。RNN建模P(zt+1|at，zt，ht)。
 
-![](https://github.com/zmm525/zm/blob/master/images/M.png)
+![<div algin=center>](https://github.com/zmm525/zm/blob/master/images/M.png)
 
 3. 控制组件（C）
 控制组件负责确定要采取的行动过程，与环境进行交互。实验中，使C模型尽可能地简单，并与V和M分开进行训练，这样Agent的大部分复杂性就存在于世界模型(V和M)中。
