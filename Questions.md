@@ -7,6 +7,6 @@
 2. 小车模型
 使用了开源的物理引擎PyBullet。该汽车模型是基于[44]中的URDF模型的刚体系统。为F 1/10小车模型。
 
-<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/M.png" width=" 500 "></div>
+<div align=center><img src="https://github.com/zmm525/zm/blob/master/images/Car%20model.png" width=" 500 "></div>
 
 从左上角顺时针方向开始：真正的F1/10赛车；在GazeboGUI上看到的虚拟F1/10赛车；带有2D激光雷达和立体声摄像头的模块化传感器套件；四轮虚拟驱动系统
