@@ -78,6 +78,7 @@ Dreamer Agent由动力学模型学习、行为学习、环境交互所构成。
 
 从结果图来看，在保证不发生碰撞的同时，速度基本能够达到3m/s以上。
 
+
 # 参考文献
 
 * [1]Ha D, Schmidhuber J. World models[J]. arXiv preprint arXiv:1803.10122, 2018.
