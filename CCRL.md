@@ -1,17 +1,30 @@
-### INTRODUCTION
+### 一.INTRODUCTION
 * 简述自主驾驶的特点与背景，发展的过程：经典控制算法、单一的深度强化学习算法、将先验控制与深度强化学习结合的算法
 * 概括本文的方法，几点贡献
 
-### RELATED WORKS
+### 二.RELATED WORKS
 * 经典控制算法，存在的不足
 * 单一的深度强化学习，这里写从无模型到基于模型算法的发展，逻辑上强调每篇文章解决了什么问题，存在的不足
 * 将先验控制与深度强化学习结合的方法，主要介绍：演示强化学习、残差强化学习、贝叶斯融合控制（可选），它们之间存在的不足
 
-###  SYSTEM OVERVIEW
+### 三.SYSTEM OVERVIEW
 * 介绍自主竞速的POMDP的过程
 * 仿真设置介绍：Pybullet、激光雷达、IMU、赛车的动作设置等
 
-### METHODOLOGY
+### 四.METHODOLOGY
 
 * 先验控制器：Follow-The-Gap 算法的原理
 * 深度强化学习： PPO算法的原理
+* 约束残差强化学习框架：绝对约束与相对约束
+* 伪代码
+
+### 五.EXPERIMENTS AND DISCUSSION
+1. 实验设置
+2. Baseline:
+* 无模型DRL
+* 基于模型的DRL：DreamerCar（未定）
+* 先验控制器
+* 残差强化学习：ResCar
+* 贝叶斯融合：融入集成学习的方法
+3. 评价指标：LapTime
+4. 
