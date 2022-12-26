@@ -21,7 +21,7 @@
 ### 五.EXPERIMENTS AND DISCUSSION
 1. 实验设置
 2. Baseline:
-* 无模型DRL
+* 无模型DRL:PPO
 * 基于模型的DRL：DreamerCar（未定）
 * 先验控制器
 * 残差强化学习：ResCar
